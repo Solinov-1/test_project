@@ -505,6 +505,44 @@ body {
     z-index: 15;
 }
 
+.scenery-deck-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.download-btn {
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+    border: none;
+    color: var(--bg-darker);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--glow-cyan);
+    transition: var(--transition-fast);
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+}
+
+.download-btn:active {
+    transform: translateY(0);
+}
+
+.download-icon {
+    font-size: 14px;
+    font-weight: 900;
+}
+
 .deck-label {
     font-family: 'Orbitron', sans-serif;
     font-size: 10px;

@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="styles.css">
+    <!-- Image Assets Payloads -->
+    <script src="assets.js" defer></script>
     <!-- Interactive Application Logic -->
     <script src="app.js" defer></script>
 </head>
@@ -74,21 +76,26 @@
 
                     <!-- Environment Customizer Bar -->
                     <div class="scenery-deck-panel">
-                        <span class="deck-label">ENVIRONMENT SCENERY</span>
-                        <div class="deck-options">
-                            <button class="deck-btn active" id="btnSceneryStudio" data-scenery="studio">
-                                <span class="btn-dot"></span> STUDIO
-                            </button>
-                            <button class="deck-btn" id="btnSceneryCyber" data-scenery="cyber">
-                                <span class="btn-dot"></span> CYBER GRID
-                            </button>
-                            <button class="deck-btn" id="btnSceneryAnime" data-scenery="anime">
-                                <span class="btn-dot"></span> ANIME SUN
-                            </button>
-                            <button class="deck-btn" id="btnScenerySketch" data-scenery="sketch">
-                                <span class="btn-dot"></span> BLUEPRINT
-                            </button>
+                        <div class="scenery-deck-left">
+                            <span class="deck-label">ENVIRONMENT SCENERY</span>
+                            <div class="deck-options">
+                                <button class="deck-btn active" id="btnSceneryStudio" data-scenery="studio">
+                                    <span class="btn-dot"></span> STUDIO
+                                </button>
+                                <button class="deck-btn" id="btnSceneryCyber" data-scenery="cyber">
+                                    <span class="btn-dot"></span> CYBER GRID
+                                </button>
+                                <button class="deck-btn" id="btnSceneryAnime" data-scenery="anime">
+                                    <span class="btn-dot"></span> ANIME SUN
+                                </button>
+                                <button class="deck-btn" id="btnScenerySketch" data-scenery="sketch">
+                                    <span class="btn-dot"></span> BLUEPRINT
+                                </button>
+                            </div>
                         </div>
+                        <button class="download-btn" id="btnDownload">
+                            <span class="download-icon">↓</span> DOWNLOAD RENDER
+                        </button>
                     </div>
                 </div>
             </section>
