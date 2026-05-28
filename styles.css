@@ -739,6 +739,30 @@ body {
     border-color: var(--border-accent-hover);
 }
 
+.custom-upload-card {
+    border: 1px dashed rgba(0, 240, 255, 0.3) !important;
+    background: rgba(0, 240, 255, 0.01) !important;
+}
+
+.custom-upload-card:hover {
+    border-color: var(--accent-cyan) !important;
+    background: rgba(0, 240, 255, 0.05) !important;
+}
+
+.upload-icon-bg {
+    background: rgba(0, 240, 255, 0.06) !important;
+    border: 1px dashed rgba(0, 240, 255, 0.2) !important;
+}
+
+.upload-plus {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    text-shadow: var(--glow-cyan);
+    margin-top: -2px;
+}
+
 .style-card.active .style-title {
     color: var(--accent-cyan);
     text-shadow: 0 0 10px rgba(0, 240, 255, 0.2);

@@ -53,6 +53,14 @@ document.addEventListener('DOMContentLoaded', () => {
             allowPixelation: false,
             bgTolerance: 35,
             specs: { hp: "CONCEPT", unitHP: "", speed: "STAGE I", battery: "N/A", unitBattery: "", drag: 0.30, pctHP: 15, pctSpeed: 15, pctBattery: 10, pctDrag: 65 }
+        },
+        custom: {
+            name: "CUSTOM COMPONENT // USER UPLOAD",
+            src: "",
+            scenery: "studio",
+            allowPixelation: true,
+            bgTolerance: 30,
+            specs: { hp: "USER", unitHP: "DATA", speed: "LINK", battery: "ONLINE", unitBattery: "", drag: 0.25, pctHP: 50, pctSpeed: 50, pctBattery: 50, pctDrag: 50 }
         }
     };
 
@@ -68,6 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const bgGlowLeft = document.getElementById('bgGlowLeft');
     const bgGlowRight = document.getElementById('bgGlowRight');
     const btnDownload = document.getElementById('btnDownload');
+    const styleCardCustom = document.getElementById('styleCardCustom');
+    const fileUpload = document.getElementById('fileUpload');
     
     // Equalizer sliders
     const eqContrast = document.getElementById('eqContrast');
@@ -425,8 +435,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Render style transition sequence
-    function switchStyle(styleKey) {
-        if (styleKey === currentStyle) return;
+    function switchStyle(styleKey, force = false) {
+        if (styleKey === currentStyle && !force) return;
         const config = stylesRegistry[styleKey];
         if (!config) return;
 
@@ -453,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     activeStyleName.textContent = config.name;
 
                     // Set transparent image payload
-                    carImage.src = transparentImg.src;
+                    carImage.src = transparentImg ? transparentImg.src : config.src;
 
                     // 2. Setup Scenery recommended deck settings
                     switchScenery(config.scenery);
@@ -497,6 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.style-card').forEach(card => {
         card.addEventListener('click', () => {
             const style = card.getAttribute('data-style');
+            if (style === 'custom') return; // Handled separately by file upload click!
             switchStyle(style);
         });
     });
@@ -635,6 +646,54 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnDownload) {
         btnDownload.addEventListener('click', () => {
             downloadEditedImage();
+        });
+    }
+
+    // Bind Custom User Image Upload listeners
+    if (styleCardCustom) {
+        styleCardCustom.addEventListener('click', (e) => {
+            // Prevent double-clicking input trigger
+            if (e.target !== fileUpload) {
+                fileUpload.click();
+            }
+        });
+    }
+
+    if (fileUpload) {
+        fileUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            playBeep(700, 0.05, 'sine');
+            
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const dataURL = event.target.result;
+                
+                // 1. Update source configuration
+                stylesRegistry.custom.src = dataURL;
+
+                // 2. Clear pre-processed caches to force recalculation on new upload
+                transparentImagesCache['custom'] = null;
+
+                // 3. Preload into memory cache
+                const img = new Image();
+                img.src = dataURL;
+                img.onload = () => {
+                    loadedImagesCache['custom'] = img;
+                    
+                    // Replace upload card icon with a high-fidelity preview thumbnail!
+                    const preview = styleCardCustom.querySelector('.style-preview');
+                    if (preview) {
+                        preview.innerHTML = `<img src="${dataURL}" alt="Custom User Uploaded Image Preview">`;
+                        preview.classList.remove('upload-icon-bg');
+                    }
+
+                    // 4. Smoothly restyle matrices to display user's own transparent asset!
+                    switchStyle('custom', true);
+                };
+            };
+            reader.readAsDataURL(file);
         });
     }
 
