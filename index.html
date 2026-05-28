@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER MOTORS // STYLE LAB</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Interactive Application Logic -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!-- Background Ambient Glows -->
+    <div class="ambient-glow bg-glow-left" id="bgGlowLeft"></div>
+    <div class="ambient-glow bg-glow-right" id="bgGlowRight"></div>
+
+    <div class="container">
+        <!-- Top Navigation / Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-accent">//</span>
+                <h1 class="logo-text">AETHER<span>MOTORS</span></h1>
+                <span class="badge">STYLE LAB v1.4</span>
+            </div>
+            <div class="header-divider"></div>
+            <div class="status-indicator">
+                <div class="status-dot pulses"></div>
+                <span id="activeStyleName">SYSTEM INITIALIZED // FLAT VECTOR</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard">
+            <!-- Left Column: The Main Showroom Viewport -->
+            <section class="viewport-section">
+                <div class="showroom-wrapper" id="showroomWrapper">
+                    <!-- Environment Scenery Layers -->
+                    <div class="scenery-layer scenery-studio active" id="sceneryStudio"></div>
+                    <div class="scenery-layer scenery-cyber" id="sceneryCyber">
+                        <div class="grid-lines"></div>
+                        <div class="neon-particles"></div>
+                    </div>
+                    <div class="scenery-layer scenery-anime" id="sceneryAnime">
+                        <div class="anime-sky"></div>
+                        <div class="sun"></div>
+                        <div class="speed-lines-container"></div>
+                    </div>
+                    <div class="scenery-layer scenery-sketch" id="scenerySketch">
+                        <div class="blueprint-lines"></div>
+                        <div class="blueprint-grid"></div>
+                    </div>
+
+                    <!-- Display Container -->
+                    <div class="display-container" id="displayContainer">
+                        <!-- Main Car Image Element -->
+                        <img src="images/blue_car.jpg" alt="Aether Concept Car" id="carImage" class="car-element">
+                        
+                        <!-- Canvas for Custom Pixelation Slider -->
+                        <canvas id="pixelCanvas" class="car-element hidden"></canvas>
+
+                        <!-- Laser Scanning Sweep Line -->
+                        <div class="laser-scanner" id="laserScanner"></div>
+                        
+                        <!-- Overlay Loading Shield -->
+                        <div class="viewport-loader" id="viewportLoader">
+                            <div class="spinner"></div>
+                            <span class="loader-text">RE-STYLING NEURAL MATRIX...</span>
+                        </div>
+                    </div>
+
+                    <!-- Environment Customizer Bar -->
+                    <div class="scenery-deck-panel">
+                        <span class="deck-label">ENVIRONMENT SCENERY</span>
+                        <div class="deck-options">
+                            <button class="deck-btn active" id="btnSceneryStudio" data-scenery="studio">
+                                <span class="btn-dot"></span> STUDIO
+                            </button>
+                            <button class="deck-btn" id="btnSceneryCyber" data-scenery="cyber">
+                                <span class="btn-dot"></span> CYBER GRID
+                            </button>
+                            <button class="deck-btn" id="btnSceneryAnime" data-scenery="anime">
+                                <span class="btn-dot"></span> ANIME SUN
+                            </button>
+                            <button class="deck-btn" id="btnScenerySketch" data-scenery="sketch">
+                                <span class="btn-dot"></span> BLUEPRINT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Control Center Panels -->
+            <section class="control-panel-section">
+                <!-- Style Selector Section -->
+                <div class="panel-card glassmorphic">
+                    <h2 class="panel-title">// CHOOSE RENDERING STYLE</h2>
+                    <div class="style-selector-grid">
+                        
+                        <!-- Style Card: Vector Original -->
+                        <button class="style-card active" data-style="vector" id="styleCardVector">
+                            <div class="style-preview flex-center style-vector-bg">
+                                <img src="images/blue_car.jpg" alt="Vector Thumbnail">
+                            </div>
+                            <div class="style-info">
+                                <span class="style-title">Flat Vector</span>
+                                <span class="style-desc">Original clean graphic art</span>
+                            </div>
+                            <div class="style-indicator"></div>
+                        </button>
+
+                        <!-- Style Card: Realistic 3D -->
+                        <button class="style-card" data-style="realistic" id="styleCardRealistic">
+                            <div class="style-preview flex-center">
+                                <img src="images/blue_car_realistic.png" alt="Realistic Thumbnail">
+                            </div>
+                            <div class="style-info">
+                                <span class="style-title">Realistic 3D</span>
+                                <span class="style-desc">Hyper-real studio rendering</span>
+                            </div>
+                            <div class="style-indicator"></div>
+                        </button>
+
+                        <!-- Style Card: Pixel Art -->
+                        <button class="style-card" data-style="pixel" id="styleCardPixel">
+                            <div class="style-preview flex-center">
+                                <img src="images/blue_car_pixel.png" alt="Pixel Art Thumbnail">
+                            </div>
+                            <div class="style-info">
+                                <span class="style-title">Pixel Art</span>
+                                <span class="style-desc">Vibrant retro 16-bit game asset</span>
+                            </div>
+                            <div class="style-indicator"></div>
+                        </button>
+
+                        <!-- Style Card: Cel Anime -->
+                        <button class="style-card" data-style="anime" id="styleCardAnime">
+                            <div class="style-preview flex-center">
+                                <img src="images/blue_car_anime.png" alt="Anime Thumbnail">
+                            </div>
+                            <div class="style-info">
+                                <span class="style-title">Cel Anime</span>
+                                <span class="style-desc">Shaded Japanese animation style</span>
+                            </div>
+                            <div class="style-indicator"></div>
+                        </button>
+
+                        <!-- Style Card: Cyberpunk Street -->
+                        <button class="style-card" data-style="cyberpunk" id="styleCardCyberpunk">
+                            <div class="style-preview flex-center">
+                                <img src="images/blue_car_cyberpunk.png" alt="Cyberpunk Thumbnail">
+                            </div>
+                            <div class="style-info">
+                                <span class="style-title">Cyber Street</span>
+                                <span class="style-desc">Black car with glowing cyan neon</span>
+                            </div>
+                            <div class="style-indicator"></div>
+                        </button>
+
+                        <!-- Style Card: Technical Sketch -->
+                        <button class="style-card" data-style="sketch" id="styleCardSketch">
+                            <div class="style-preview flex-center">
+                                <img src="images/blue_car_sketch.png" alt="Sketch Thumbnail">
+                            </div>
+                            <div class="style-info">
+                                <span class="style-title">Draft Sketch</span>
+                                <span class="style-desc">Drafting blueprint schematic</span>
+                            </div>
+                            <div class="style-indicator"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Modifiers Panel -->
+                <div class="panel-card glassmorphic">
+                    <h2 class="panel-title">// LAB CUSTOM MODIFIERS</h2>
+                    <div class="modifiers-container">
+                        <!-- Custom Canvas Pixelation Slider -->
+                        <div class="modifier-row" id="pixelatorGroup">
+                            <div class="modifier-header">
+                                <label for="pixelRange" class="modifier-label">
+                                    <span class="icon">▤</span> CANVAS PIXELATOR
+                                </label>
+                                <span class="modifier-val" id="pixelVal">OFF</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" id="pixelRange" min="1" max="50" value="1" step="1">
+                                <span class="lock-overlay" id="pixelatorLock">
+                                    <span class="lock-icon">🔒</span> ACTIVE IN VE/PX MODES ONLY
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- CSS Filters Equalizer -->
+                        <div class="fx-equalizer">
+                            <span class="eq-title">FILTER REAL-TIME FINE TUNING</span>
+                            
+                            <div class="eq-grid">
+                                <div class="eq-col">
+                                    <label for="eqContrast" class="eq-label">CTR</label>
+                                    <input type="range" id="eqContrast" class="eq-slider vertical" min="50" max="200" value="100">
+                                    <span class="eq-val" id="valContrast">100%</span>
+                                </div>
+                                <div class="eq-col">
+                                    <label for="eqSat" class="eq-label">SAT</label>
+                                    <input type="range" id="eqSat" class="eq-slider vertical" min="0" max="250" value="100">
+                                    <span class="eq-val" id="valSat">100%</span>
+                                </div>
+                                <div class="eq-col">
+                                    <label for="eqBright" class="eq-label">LUM</label>
+                                    <input type="range" id="eqBright" class="eq-slider vertical" min="50" max="150" value="100">
+                                    <span class="eq-val" id="valBright">100%</span>
+                                </div>
+                                <div class="eq-col">
+                                    <label for="eqHue" class="eq-label">HUE</label>
+                                    <input type="range" id="eqHue" class="eq-slider vertical" min="0" max="360" value="0">
+                                    <span class="eq-val" id="valHue">0°</span>
+                                </div>
+                            </div>
+                            
+                            <button class="reset-fx-btn" id="btnResetFX">RESET FILTERS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specs Panel -->
+                <div class="panel-card glassmorphic flex-grow">
+                    <h2 class="panel-title">// SPECIFICATIONS HUD</h2>
+                    <div class="specs-hud" id="specsHUD">
+                        <!-- Spec item 1: Horsepower -->
+                        <div class="spec-tile">
+                            <span class="spec-label">POWEROUTPUT</span>
+                            <div class="spec-value-group">
+                                <span class="spec-val-num" id="specHP">150</span>
+                                <span class="spec-unit" id="unitHP">HP</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="barHP" style="width: 30%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Spec item 2: Max Speed -->
+                        <div class="spec-tile">
+                            <span class="spec-label">VELOCITY.MAX</span>
+                            <div class="spec-value-group">
+                                <span class="spec-val-num" id="specSpeed">180</span>
+                                <span class="spec-unit">KM/H</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="barSpeed" style="width: 35%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Spec item 3: Energy Storage -->
+                        <div class="spec-tile">
+                            <span class="spec-label">STORAGE.ENERGY</span>
+                            <div class="spec-value-group">
+                                <span class="spec-val-num text-custom" id="specBattery">50</span>
+                                <span class="spec-unit" id="unitBattery">KWH</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="barBattery" style="width: 45%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Spec item 4: Drag Coefficient -->
+                        <div class="spec-tile">
+                            <span class="spec-label">AERO.DRAG.COEFF</span>
+                            <div class="spec-value-group">
+                                <span class="spec-val-num" id="specDrag">0.32</span>
+                                <span class="spec-unit">Cd</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="barDrag" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <span class="footer-copy">© 2026 AETHER LABS. ALL POWER TRANSMISSIONS AND NEURAL STYLES RESERVED.</span>
+            <div class="footer-decor">
+                <span class="decor-text">GRID SECURE [OK]</span>
+                <div class="sys-pulse"></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
